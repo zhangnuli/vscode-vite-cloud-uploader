@@ -1,0 +1,12 @@
+out
+node_modules
+.vscode-test/
+*.vsix
+.DS_Store
+.env
+*.log
+pnpm-lock.yaml
+package-lock.json
+.vscode-test-web/
+coverage/
+.nyc_output/

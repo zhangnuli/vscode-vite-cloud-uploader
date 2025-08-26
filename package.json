@@ -1,0 +1,162 @@
+{
+  "name": "vscode-vite-cloud-uploader",
+  "displayName": "Vite Cloud Uploader",
+  "description": "可视化配置和管理Vite多云存储插件的VSCode扩展",
+  "version": "0.1.0",
+  "publisher": "zhangnuli",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization",
+    "Extension Packs"
+  ],
+  "keywords": [
+    "vite",
+    "cloud-storage",
+    "oss",
+    "cos",
+    "s3",
+    "obs",
+    "configuration",
+    "visual"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "viteCloudUploader.openConfig",
+        "title": "打开配置面板",
+        "category": "Vite Cloud Uploader"
+      },
+      {
+        "command": "viteCloudUploader.testConnection",
+        "title": "测试云存储连接",
+        "category": "Vite Cloud Uploader"
+      },
+      {
+        "command": "viteCloudUploader.clearCache",
+        "title": "清理上传缓存",
+        "category": "Vite Cloud Uploader"
+      },
+      {
+        "command": "viteCloudUploader.viewLogs",
+        "title": "查看上传日志",
+        "category": "Vite Cloud Uploader"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "viteCloudUploader.openConfig",
+          "when": "resourceFilename =~ /vite\\.config\\.(js|ts|mjs|mts)$/",
+          "group": "viteCloudUploader"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "viteCloudUploader.openConfig",
+          "title": "Vite Cloud Uploader: 打开配置面板"
+        },
+        {
+          "command": "viteCloudUploader.testConnection",
+          "title": "Vite Cloud Uploader: 测试云存储连接"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "viteCloudUploader",
+          "title": "Vite Cloud Uploader",
+          "icon": "$(cloud-upload)"
+        }
+      ]
+    },
+    "views": {
+      "viteCloudUploader": [
+        {
+          "id": "viteCloudConfig",
+          "name": "配置管理",
+          "type": "webview"
+        },
+        {
+          "id": "viteCloudStatus",
+          "name": "上传状态",
+          "type": "tree"
+        },
+        {
+          "id": "viteCloudLogs",
+          "name": "日志记录",
+          "type": "tree"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Vite Cloud Uploader",
+      "properties": {
+        "viteCloudUploader.autoDetectConfig": {
+          "type": "boolean",
+          "default": true,
+          "description": "自动检测项目中的Vite配置文件"
+        },
+        "viteCloudUploader.showUploadProgress": {
+          "type": "boolean",
+          "default": true,
+          "description": "显示文件上传进度"
+        },
+        "viteCloudUploader.enableNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用上传完成通知"
+        },
+        "viteCloudUploader.connectionMode": {
+          "type": "string",
+          "enum": ["simulation", "real", "auto"],
+          "default": "simulation",
+          "description": "连接测试模式: simulation(模拟), real(真实), auto(自动检测)"
+        },
+        "viteCloudUploader.connectionTimeout": {
+          "type": "number",
+          "default": 10000,
+          "description": "连接超时时间(毫秒)"
+        },
+        "viteCloudUploader.lastSavedConfig": {
+          "type": "object",
+          "default": null,
+          "description": "最后保存的云存储配置"
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhangnuli/vscode-vite-cloud-uploader.git"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.84.0",
+    "@types/node": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.50.0",
+    "typescript": "^5.2.0"
+  },
+  "dependencies": {
+    "ali-oss": "^6.18.1",
+    "cos-nodejs-sdk-v5": "^2.12.4",
+    "aws-sdk": "^2.1691.0",
+    "esdk-obs-nodejs": "^3.23.12"
+  }
+}

@@ -1,0 +1,19 @@
+{
+    "viteCloudUploader.lastSavedConfig": {
+        "provider": "cos",
+        "include": [
+            "png",
+            "jpg",
+            "jpeg",
+            "gif",
+            "svg"
+        ],
+        "publicPath": "https://hdoss.hdsite.com.cn/",
+        "cos": {
+            "bucket": "323",
+            "region": "ap-beijing",
+            "secretId": "212",
+            "secretKey": "2323"
+        }
+    }
+}
